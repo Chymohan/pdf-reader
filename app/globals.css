@@ -1,0 +1,340 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Root & Base ─────────────────────────────────────────────────────────── */
+:root {
+  --accent: #6366f1;
+  --accent-light: #818cf8;
+  --accent-dim: #4f52c9;
+  --surface: #1c1c22;
+  --elevated: #2a2a35;
+  --border: #3a3a48;
+  --reading-bg: #0f0f11;
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+  --text-muted: #7f8e9f;
+  --glass-bg: rgba(28, 28, 34, 0.8);
+  --glass-bg-sm: rgba(28, 28, 34, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-sm: rgba(255, 255, 255, 0.05);
+  color-scheme: dark;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--reading-bg);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow: hidden;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a48;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* ─── Reader Area ─────────────────────────────────────────────────────────── */
+.reader-area {
+  overflow-y: auto;
+  height: 100%;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Current Line Highlight ──────────────────────────────────────────────── */
+.line-current {
+  background: rgba(99, 102, 241, 0.08);
+  border-left: 3px solid #6366f1;
+  border-radius: 2px;
+  position: relative;
+}
+
+.line-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1 0%, transparent 100%);
+  border-radius: 1px;
+}
+
+.line-highlight-playing {
+  animation: lineGlow 2s ease-in-out infinite;
+}
+
+@keyframes lineGlow {
+  0%,
+  100% {
+    background: rgba(99, 102, 241, 0.08);
+  }
+  50% {
+    background: rgba(99, 102, 241, 0.16);
+  }
+}
+
+/* ─── Search Highlight ────────────────────────────────────────────────────── */
+mark.search-match {
+  background: rgba(250, 204, 21, 0.25);
+  color: inherit;
+  border-radius: 2px;
+  padding: 1px 0;
+}
+
+mark.search-match-active {
+  background: rgba(250, 204, 21, 0.5);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+}
+
+/* ─── Reading Modes ───────────────────────────────────────────────────────── */
+.mode-sepia {
+  --reading-bg: #f4e9d3;
+  --text-primary: #3d2b1f;
+  --text-secondary: #5e4534;
+  --text-muted: #8a705e;
+  --surface: #eae0c9;
+  --elevated: #dfd5bd;
+  --border: #d3c8ab;
+  --accent-dim: #4f52c9;
+  --glass-bg: rgba(234, 224, 201, 0.85);
+  --glass-bg-sm: rgba(234, 224, 201, 0.65);
+  --glass-border: rgba(61, 43, 31, 0.12);
+  --glass-border-sm: rgba(61, 43, 31, 0.08);
+  background: var(--reading-bg);
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+.mode-kindle {
+  --reading-bg: #f6f3ee;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4d4d4d;
+  --text-muted: #7a7a7a;
+  --surface: #ebe8e3;
+  --elevated: #e0ded9;
+  --border: #d2d0ca;
+  --accent-dim: #4f52c9;
+  --glass-bg: rgba(235, 232, 227, 0.85);
+  --glass-bg-sm: rgba(235, 232, 227, 0.65);
+  --glass-border: rgba(26, 26, 26, 0.12);
+  --glass-border-sm: rgba(26, 26, 26, 0.08);
+  background: var(--reading-bg);
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+
+.mode-large {
+  font-size: 1.35em !important;
+}
+
+.mode-focus .line-item:not(.line-current) {
+  opacity: 0.3;
+  filter: blur(0.5px);
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+.mode-focus .line-item:hover {
+  opacity: 0.7;
+}
+
+/* ─── Glassmorphism ───────────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-sm {
+  background: var(--glass-bg-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border-sm);
+}
+
+/* ─── Wave Animation ──────────────────────────────────────────────────────── */
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  background: #6366f1;
+  border-radius: 2px;
+  animation: wave 1.2s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) {
+  animation-delay: 0s;
+}
+.wave-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.wave-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.wave-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+.wave-bar:nth-child(5) {
+  animation-delay: 0.6s;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1.6);
+    opacity: 1;
+  }
+}
+
+/* ─── Progress Bar ────────────────────────────────────────────────────────── */
+.progress-bar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-bar-fill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.8);
+}
+
+/* ─── Focus Outline ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Animations ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: inherit;
+}
+
+/* ─── Tooltip ─────────────────────────────────────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2a35;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-family: "Inter", sans-serif;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 9999;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
+
+/* ─── Sidebar transition ──────────────────────────────────────────────────── */
+.sidebar-enter {
+  transform: translateX(-100%);
+}
+.sidebar-enter-active {
+  transform: translateX(0);
+  transition: transform 0.3s ease;
+}
+
+/* ─── Tailwind Utility Theme Overrides ────────────────────────────────────── */
+.text-text-primary {
+  color: var(--text-primary) !important;
+}
+.text-text-secondary {
+  color: var(--text-secondary) !important;
+}
+.text-text-muted {
+  color: var(--text-muted) !important;
+}
+.bg-void {
+  background-color: var(--reading-bg) !important;
+}
+.bg-surface {
+  background-color: var(--surface) !important;
+}
+.bg-elevated {
+  background-color: var(--elevated) !important;
+}
+.border-border {
+  border-color: var(--border) !important;
+}
+
