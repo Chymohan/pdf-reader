@@ -36,30 +36,30 @@ export function AudioControls({ tts }: AudioControlsProps) {
       {/* Voice settings panel */}
       <AnimatePresence>
         {voiceOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 16 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-[min(92vw,340px)]"
-          >
-            <VoiceSettingsPanel onClose={() => setVoiceOpen(false)} tts={tts} />
-          </motion.div>
+          <div className="fixed bottom-24 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-full max-w-[340px] pointer-events-auto"
+            >
+              <VoiceSettingsPanel onClose={() => setVoiceOpen(false)} tts={tts} />
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
       {/* Main floating bar */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className={cn(
-          'fixed bottom-3 left-1/2 -translate-x-1/2 z-30',
-          'w-[min(96vw,560px)] sm:w-[min(520px,calc(100vw-32px))]'
-        )}
-        role="region"
-        aria-label="Audio controls"
-      >
+      <div className="fixed bottom-3 left-0 right-0 z-30 flex justify-center px-2 sm:px-4 pointer-events-none">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[560px] pointer-events-auto"
+          role="region"
+          aria-label="Audio controls"
+        >
         <div className="glass rounded-2xl shadow-glass overflow-hidden">
           {/* Progress bar */}
           <div className="h-0.5 w-full bg-white/5">
@@ -165,7 +165,8 @@ export function AudioControls({ tts }: AudioControlsProps) {
             </div>
           </div>
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </>
   )
 }
